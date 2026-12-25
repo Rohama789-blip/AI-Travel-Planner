@@ -17,7 +17,7 @@ from prompts import build_prompt
 load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.7-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
 
 
 # Create Gemini client
@@ -75,7 +75,7 @@ def call_gemini(prompt: str) -> str:
             contents=prompt
         )
 
-        return response.text
+        return response.text or "Gemini returned an empty response. Please try again."
 
     except Exception as exc:
         return f"Error calling Gemini API: {exc}"
