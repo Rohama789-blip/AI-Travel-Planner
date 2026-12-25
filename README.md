@@ -1,5 +1,10 @@
 # ✈️ AI Travel Planner — Gemini Prompting Techniques
 
+## 🌐 Live Demo
+
+[Open AI Travel Planner](https://ai-travel-planner-rohamakulsoom789-7163.vercel.app)
+
+
 An AI-powered travel planner built with **Python, FastAPI, and Google Gemini API** that generates personalized travel itineraries using three prompt engineering techniques.
 
 ## ✨ Features
