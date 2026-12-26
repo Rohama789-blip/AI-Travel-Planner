@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plan your trip — Wanderwise</title>
+<meta name="theme-color" content="#f6f7f4" />
+<meta name="description" content="Build thoughtful, personalized travel itineraries with AI. Plan by destination, budget, interests and travel style." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Wanderwise home"><span class="brand-mark">w.</span><span>Wanderwise</span></a>
+      <div class="nav-center"><span class="nav-dot"></span> Your personal AI travel studio</div>
+      <a class="nav-link" href="/">← Back to home</a>
+    </nav>
+    <main>
+      <section class="planner-intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT ADVENTURE STARTS HERE</div>
+        <h1>Let’s plan somewhere <em>beautiful.</em></h1>
+        <p>Tell us a little about your trip. We’ll turn your ideas into a thoughtful, personalized itinerary.</p>
+      </section>
+      <section class="planner-section" id="planner">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE JOURNEY BEGINS HERE</div><h2>Design your next escape.</h2></div>
+          <p>Share a few details. We’ll turn your ideas into a day-by-day travel plan.</p>
+        </div>
+
+        <div class="workspace">
+          <section class="panel form-panel">
+            <div class="panel-heading"><div><span class="step-label">01 — YOUR TRIP</span><h3>Tell us what you have in mind</h3></div><span class="panel-icon">✳</span></div>
+            <form id="travel-form">
+              <div class="field-grid">
+                <label class="field">Your name<input type="text" id="name" placeholder="e.g. Alex Morgan" autocomplete="name" required /></label>
+                <label class="field">Where to?<input type="text" id="destination" placeholder="e.g. Kyoto, Japan" required /></label>
+                <label class="field">Duration <span class="input-wrap"><input type="number" id="days" min="1" max="30" placeholder="5" required /><small>days</small></span></label>
+                <label class="field">Total budget <span class="input-wrap"><small class="prefix">$</small><input type="number" id="budget" min="1" placeholder="1,200" required /></span></label>
+              </div>
+
+              <div class="field-block">
+                <div class="field-title">What are you into? <span>Select all that inspire you</span></div>
+                <div class="chips" id="interests-chips">
+                  <button type="button" class="chip" data-value="Adventure"><span>↗</span> Adventure</button>
+                  <button type="button" class="chip" data-value="Food"><span>◒</span> Food</button>
+                  <button type="button" class="chip" data-value="Nature"><span>❋</span> Nature</button>
+                  <button type="button" class="chip" data-value="Shopping"><span>◇</span> Shopping</button>
+                  <button type="button" class="chip" data-value="History"><span>▤</span> History</button>
+                  <button type="button" class="chip" data-value="Beaches"><span>≈</span> Beaches</button>
+                  <button type="button" class="chip" data-value="Art"><span>✳</span> Art & culture</button>
+                </div>
+              </div>
+
+              <div class="field-grid lower-fields">
+                <label class="field">Who’s coming?
+                  <select id="travel_style"><option>Solo</option><option>Family</option><option>Friends</option></select>
+                </label>
+                <div class="field"><span class="field-title">Planning approach</span>
+                  <div class="technique-options">
+                    <label class="radio-option"><input type="radio" name="technique" value="zero_shot" checked /><span><strong>Quick</strong><small>Zero-shot</small></span></label>
+                    <label class="radio-option"><input type="radio" name="technique" value="few_shot" /><span><strong>Guided</strong><small>Few-shot</small></span></label>
+                    <label class="radio-option"><input type="radio" name="technique" value="structured_reasoning" /><span><strong>Detailed</strong><small>Structured</small></span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button type="submit" class="btn-primary"><span>Generate my itinerary</span><span aria-hidden="true">↗</span></button>
+                <button type="button" id="compare-btn" class="btn-secondary">Compare all approaches</button>
+              </div>
+              <p class="privacy-note"><span>✦</span> Your trip details are used to shape this itinerary.</p>
+            </form>
+          </section>
+
+          <section class="panel result-panel" aria-live="polite">
+            <div class="panel-heading result-heading"><div><span class="step-label">02 — YOUR ITINERARY</span><h3>Every day, considered.</h3></div><span class="result-status"><i></i> AI READY</span></div>
+            <div id="loading" class="loading hidden"><span class="loader"></span><span><strong>Crafting your journey</strong><small>Gemini is mapping out the details…</small></span></div>
+            <div id="result-single" class="result-box hidden"><div class="result-toolbar"><div class="technique-badge" id="technique-badge"></div><button type="button" class="copy-btn" id="copy-result" title="Copy itinerary">Copy itinerary ↗</button></div><pre id="itinerary-text"></pre></div>
+            <div id="result-compare" class="compare-grid hidden"></div>
+            <div id="placeholder" class="placeholder">
+              <div class="placeholder-art"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="globe">✳</span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
+              <span class="empty-kicker">A LITTLE INSPIRATION AWAITS</span>
+              <h4>Your next chapter<br />starts with a destination.</h4>
+              <p>Complete your trip details and your personalized itinerary will appear here.</p>
+              <div class="empty-tags"><span>Day-by-day plans</span><span>Budget-aware ideas</span><span>Personalized picks</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+    </main>
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">w.</span><span>Wanderwise</span></a><span>Thoughtful trips. Better stories.</span><span>Powered by Gemini AI</span></footer>
+
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
