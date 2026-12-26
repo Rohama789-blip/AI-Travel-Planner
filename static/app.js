@@ -121,3 +121,20 @@ compareBtn.addEventListener("click", async () => {
     placeholderEl.classList.remove("hidden");
   }
 });
+
+
+// Copy the generated itinerary to the clipboard.
+const copyButton = document.getElementById("copy-result");
+if (copyButton) {
+  copyButton.addEventListener("click", async () => {
+    const text = itineraryText.textContent || "";
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = "Copied ✓";
+      window.setTimeout(() => { copyButton.textContent = "Copy itinerary ↗"; }, 1800);
+    } catch (error) {
+      copyButton.textContent = "Copy unavailable";
+    }
+  });
+}
