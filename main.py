@@ -78,6 +78,16 @@ async def home(request: Request):
     )
 
 
+# Dedicated trip-planning page
+@app.get("/planner", response_class=HTMLResponse)
+async def planner_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="planner.html",
+        context={"request": request},
+    )
+
+
 # Generate itinerary
 @app.post("/generate")
 async def generate_itinerary(payload: TravelRequest):
